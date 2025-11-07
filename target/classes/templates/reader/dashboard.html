@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Reader Dashboard</title>
+</head>
+<body>
+<h2>Reader Dashboard</h2>
+<nav>
+  <a href="/reader/books">Browse Books</a> |
+  <a href="/reader/loans">My Loans</a> |
+  <a href="/home">Home</a>
+  <form th:action="@{/logout}" method="post" style="display:inline;">
+    <button type="submit">Logout</button>
+  </form>
+</nav>
+
+<h3>Available Books</h3>
+<form th:action="@{/reader/books/search}" method="get">
+  <input type="text" name="title" placeholder="Search by title" />
+  <button type="submit">Search</button>
+</form>
+
+<table border="1">
+  <tr>
+    <th>Title</th>
+    <th>Author</th>
+    <th>ISBN</th>
+    <th>Actions</th>
+  </tr>
+  <tr th:each="book : ${books}">
+    <td th:text="${book.title}"></td>
+    <td th:text="${book.author}"></td>
+    <td th:text="${book.isbn}"></td>
+    <td>
+      <form th:action="@{/reader/books/loan/{id}(id=${book.id})}" method="post" style="display:inline;">
+        <button type="submit">Loan Book</button>
+      </form>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

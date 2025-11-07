@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Librarian Dashboard</title>
+</head>
+<body>
+<h2>Librarian Dashboard</h2>
+<nav>
+  <a href="/librarian/books">Manage Books</a> |
+  <a href="/home">Home</a>
+  <form th:action="@{/logout}" method="post" style="display:inline;">
+    <button type="submit">Logout</button>
+  </form>
+</nav>
+
+<h3>All Books</h3>
+<table border="1">
+  <tr>
+    <th>Title</th>
+    <th>Author</th>
+    <th>ISBN</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+  <tr th:each="book : ${books}">
+    <td th:text="${book.title}"></td>
+    <td th:text="${book.author}"></td>
+    <td th:text="${book.isbn}"></td>
+    <td th:text="${book.available ? 'Available' : 'Loaned'}"></td>
+    <td>
+      <a th:href="@{/librarian/books/edit/{id}(id=${book.id})}">Edit</a> |
+      <a th:href="@{/librarian/books/delete/{id}(id=${book.id})}"
+         onclick="return confirm('Are you sure?')">Delete</a>
+    </td>
+  </tr>
+</table>
+
+<p><a href="/librarian/books/add">Add New Book</a></p>
+</body>
+</html>

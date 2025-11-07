@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Book</title>
+</head>
+<body>
+<h2>Add New Book</h2>
+
+<form th:action="@{/librarian/books/add}" th:object="${book}" method="post">
+    <label>Title:</label>
+    <input type="text" th:field="*{title}" required /><br/><br/>
+
+    <label>Author:</label>
+    <input type="text" th:field="*{author}" required /><br/><br/>
+
+    <label>ISBN:</label>
+    <input type="text" th:field="*{isbn}" required /><br/><br/>
+
+    <button type="submit">Add Book</button>
+</form>
+
+<p><a href="/librarian/dashboard">Back to Dashboard</a></p>
+</body>
+</html>
